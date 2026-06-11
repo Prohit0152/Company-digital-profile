@@ -1,5 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     
+    // --- DARK/LIGHT THEME SWITCHER ---
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+    }
+    
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+            } else {
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    }
+    
     // --- STICKY & ACTIVE NAVIGATION ---
     const navbar = document.getElementById('navbar');
     const navLinks = document.querySelectorAll('.nav-links a');
